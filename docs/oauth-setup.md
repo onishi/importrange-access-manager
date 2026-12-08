@@ -1,44 +1,44 @@
-# OAuth setup
+# OAuth 設定手順
 
-The extension reads spreadsheets with the Google Sheets API, so it needs an OAuth 2.0 client of
-type **Chrome Extension**. That client is tied to one extension ID.
+この拡張機能は Google Sheets API でスプレッドシートを読み取ります。そのため、種類が **Chrome 拡張機能** の OAuth 2.0 クライアントが必要です。
+このクライアントは、1 つの拡張機能 ID に結び付きます。
 
-## 1. Give the extension a fixed ID (development)
+## 1. 拡張機能の ID を固定する（開発時）
 
 ```bash
 npm run gen-key
 ```
 
-This prints `EXTENSION_KEY=...` and the extension ID, and saves the private key to `.extension-key.pem`.
-The file is git-ignored; keep it private. Put the key in `.env`:
+`EXTENSION_KEY=...` と拡張機能の ID が表示され、秘密鍵が `.extension-key.pem` に保存されます。
+このファイルは Git の管理対象外です。他人に渡さないでください。表示された鍵を `.env` に書きます。
 
 ```
 EXTENSION_KEY=MIIBIjANBg...
 ```
 
-When you publish to the Chrome Web Store, use the ID that the store assigns instead.
-Copy the store's public key into `EXTENSION_KEY`, or create a second OAuth client for the store ID.
+Chrome ウェブストアで公開するときは、ストアが割り当てる ID を使います。
+ストアの公開鍵を `EXTENSION_KEY` に設定するか、ストアの ID 用に OAuth クライアントをもう 1 つ作成してください。
 
-## 2. Google Cloud project
+## 2. Google Cloud プロジェクトの設定
 
-1. Open https://console.cloud.google.com/ and create (or choose) a project.
-2. **APIs & Services → Library**: enable **Google Sheets API**.
-3. **APIs & Services → OAuth consent screen** (Google Auth Platform → Branding / Audience / Data access):
-   - User type: *External* (or *Internal* for a Workspace-only tool).
-   - Add the scopes:
+1. https://console.cloud.google.com/ を開き、プロジェクトを作成（または選択）します。
+2. **API とサービス → ライブラリ** で **Google Sheets API** を有効にします。
+3. **API とサービス → OAuth 同意画面**（Google Auth Platform の「ブランディング」「対象」「データアクセス」）を設定します。
+   - ユーザーの種類: **外部**（Workspace 組織内だけで使う場合は **内部**）
+   - 次のスコープを追加します。
      - `https://www.googleapis.com/auth/spreadsheets.readonly`
-     - `https://www.googleapis.com/auth/spreadsheets` (used only when you grant access)
-   - While the app is in *Testing*, add your Google account(s) as test users.
-4. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
-   - Application type: **Chrome Extension**
-   - Item ID: the extension ID from step 1
-5. Copy the client ID into `.env`:
+     - `https://www.googleapis.com/auth/spreadsheets`（アクセス許可を実行するときだけ使用）
+   - アプリが「テスト」状態の間は、使う Google アカウントをテストユーザーに追加します。
+4. **API とサービス → 認証情報 → 認証情報を作成 → OAuth クライアント ID** を開きます。
+   - アプリケーションの種類: **Chrome 拡張機能**
+   - アイテム ID: 手順 1 で表示された拡張機能の ID
+5. 発行されたクライアント ID を `.env` に書きます。
 
 ```
 OAUTH_CLIENT_ID=1234567890-abc.apps.googleusercontent.com
 ```
 
-## 3. Build and load
+## 3. ビルドと読み込み
 
 ```bash
 npm install
@@ -48,11 +48,13 @@ npm install
 npm run build
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `dist/`.
-Check that the ID shown matches the one from step 1.
+1. `chrome://extensions` を開き、**デベロッパー モード**をオンにします。
+2. **パッケージ化されていない拡張機能を読み込む**で `dist/` を選びます。
+3. 表示された ID が、手順 1 の ID と一致することを確認します。
 
-## Notes
+## 注意事項
 
-- `chrome.identity.getAuthToken` signs in with the **Google account of the Chrome profile**.
-  It does not use the account selected in a Sheets tab (`/u/1/`). The extension shows which account it uses.
-- Publishing with the `spreadsheets` scopes requires Google's OAuth app verification for sensitive scopes.
+- `chrome.identity.getAuthToken` がログインに使うのは、**Chrome プロファイルの Google アカウント**です。
+  スプレッドシートのタブで選んでいるアカウント（`/u/1/` など）は使われません。
+  操作に使うアカウントは、拡張機能の画面に表示されます。
+- `spreadsheets` スコープは Google の「センシティブなスコープ」です。一般公開するには、OAuth アプリの審査（確認）が必要です。

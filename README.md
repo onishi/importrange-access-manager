@@ -31,7 +31,7 @@ npm install
 npm run build
 ```
 
-`npm run build` writes the unpacked extension to `dist/`. Set up OAuth first; see [docs/oauth-setup.md](docs/oauth-setup.md).
+`npm run build` writes the unpacked extension to `dist/`. Set up OAuth first; see [docs/oauth-setup.md](docs/oauth-setup.md) (Japanese).
 
 ```bash
 npm test

@@ -31,7 +31,7 @@ npm install
 npm run build
 ```
 
-`npm run build` で `dist/` にパッケージ化されていない拡張機能が出力されます。事前に [OAuth 設定](docs/oauth-setup.md)（英語）を済ませてください。
+`npm run build` で `dist/` にパッケージ化されていない拡張機能が出力されます。事前に [OAuth 設定手順](docs/oauth-setup.md)を済ませてください。
 
 ```bash
 npm test
