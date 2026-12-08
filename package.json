@@ -1,0 +1,20 @@
+{
+  "name": "importrange-access-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Manage and grant IMPORTRANGE access permissions in Google Sheets with a single click.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "gen-key": "node scripts/gen-key.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

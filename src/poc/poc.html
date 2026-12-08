@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IMPORTRANGE Access Manager – Phase 0 PoC</title>
+<style>
+  body { font: 13px/1.5 system-ui, sans-serif; margin: 16px; max-width: 1100px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ccc; padding: 4px 6px; vertical-align: top; text-align: left; }
+  pre { background: #f4f4f4; padding: 8px; overflow: auto; max-height: 400px; white-space: pre-wrap; }
+  .warn { background: #fff4ce; padding: 8px; border-left: 4px solid #f0b400; }
+  button { margin-right: 6px; }
+</style>
+</head>
+<body>
+<h1>Phase 0 PoC</h1>
+<p class="warn">Verification tool. It calls an undocumented Google endpoint only when you click a "Grant" button and confirm.
+Results are shown here only; nothing is sent anywhere else.</p>
+<p>Tab: <code id="tab"></code><br>Chrome profile account (token): <b id="email"></b></p>
+<p><button id="scan">1. Scan (read-only)</button></p>
+<h2>Sources</h2>
+<table id="sources"><thead><tr><th>Source</th><th>Title / access</th><th>Cells</th><th>Status</th><th>Grant (PoC)</th></tr></thead><tbody></tbody></table>
+<h2>Log</h2>
+<pre id="log"></pre>
+<h2>Raw cell observations (for status detection)</h2>
+<pre id="raw"></pre>
+<script type="module" src="poc.js"></script>
+</body>
+</html>
