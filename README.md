@@ -1,27 +1,27 @@
 # IMPORTRANGE Access Manager
 
-Manage and grant IMPORTRANGE access permissions in Google Sheets with a single click.
+Google スプレッドシートのIMPORTRANGEのアクセス許可を一括管理。
 
-[日本語版 README](README.ja.md)
+[English README](README.en.md)
 
-> **Status: Phase 0 (technical verification).** This repository contains a proof-of-concept page, not the finished popup UI.
-> Granting access relies on an **undocumented Google endpoint**. It has not yet been verified from a Chrome extension on a real account.
-> See [docs/technical-verification.md](docs/technical-verification.md) (Japanese).
+> **現在の状態: Phase 0（技術検証）。** このリポジトリにあるのは検証用の PoC ページです。完成版のポップアップ UI はまだありません。
+> アクセス許可は **Google の非公開エンドポイント** を使います。Chrome 拡張機能から実アカウントで動くかは、まだ確認していません。
+> 詳細は [docs/technical-verification.md](docs/technical-verification.md) を参照してください。
 
-## What works so far
+## 現在の実装状況
 
-| Part | State |
+| 機能 | 状態 |
 |---|---|
-| Detect a Google Sheets tab and its spreadsheet ID | Implemented, unit-tested |
-| Read the formulas of all sheets (Sheets API, `valueRenderOption=FORMULA`) | Implemented, tested with mocks only |
-| Find IMPORTRANGE sources: URLs, bare IDs, nested calls, cell references, named ranges | Implemented, unit-tested |
-| Infer access status (granted / needs access / error / unknown) from cell errors | Implemented. The error-message patterns are **not verified** |
-| Grant access (undocumented endpoint, isolated in `src/lib/unofficial/`) | Implemented. **Not verified** |
-| Popup UI, i18n UI, dark mode | Phase 1 (after verification) |
+| スプレッドシートのタブ判定・ID 取得 | 実装済み・ユニットテスト済み |
+| 全シートの数式取得（Sheets API、`valueRenderOption=FORMULA`） | 実装済み・モックでのみテスト |
+| IMPORTRANGE の参照元検出（URL、ID、ネスト、セル参照、名前付き範囲） | 実装済み・ユニットテスト済み |
+| 許可状況の推定（許可済み/未許可/エラー/不明） | 実装済み。エラーメッセージの判定パターンは**未検証** |
+| アクセス許可（非公開エンドポイント、`src/lib/unofficial/` に隔離） | 実装済み・**未検証** |
+| ポップアップ UI・多言語 UI・ダークモード | Phase 1（検証後） |
 
-## Build
+## ビルド
 
-Requirements: Node.js 20+ and Chrome 116+.
+必要環境: Node.js 20 以上、Chrome 116 以上。
 
 ```bash
 npm install
@@ -31,7 +31,7 @@ npm install
 npm run build
 ```
 
-`npm run build` writes the unpacked extension to `dist/`. Set up OAuth first; see [docs/oauth-setup.md](docs/oauth-setup.md) (Japanese).
+`npm run build` で `dist/` にパッケージ化されていない拡張機能が出力されます。事前に [OAuth 設定手順](docs/oauth-setup.md)を済ませてください。
 
 ```bash
 npm test
@@ -41,31 +41,31 @@ npm test
 npm run typecheck
 ```
 
-## Install (unpacked)
+## インストール（パッケージ化されていない拡張機能）
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and select `dist/`.
-3. Open a Google spreadsheet and click the toolbar button. The PoC page opens for that spreadsheet.
+1. `chrome://extensions` を開き、「デベロッパー モード」をオンにします。
+2. 「パッケージ化されていない拡張機能を読み込む」で `dist/` を選びます。
+3. スプレッドシートを開いてツールバーのボタンを押すと、そのスプレッドシートの PoC ページが開きます。
 
-## Layout
+## ディレクトリ構成
 
 ```
 src/
-  lib/spreadsheet-url.ts     URL / ID detection
-  lib/formula-parser.ts      IMPORTRANGE parsing (pure)
-  lib/sheets-api.ts          Official Sheets API calls (read-only scope)
-  lib/scan.ts                Finds sources and their status
-  lib/status.ts              Status inference rules
-  lib/grant.ts               Runs grants one by one; failures don't stop the rest
-  lib/unofficial/            Undocumented endpoint (isolated)
+  lib/spreadsheet-url.ts     URL・スプレッドシート ID の判定
+  lib/formula-parser.ts      IMPORTRANGE の解析（純粋関数）
+  lib/sheets-api.ts          公式 Sheets API の呼び出し（読み取り専用スコープ）
+  lib/scan.ts                参照元と許可状況の検出
+  lib/status.ts              許可状況の判定ルール
+  lib/grant.ts               許可処理を 1 件ずつ実行（失敗しても残りを継続）
+  lib/unofficial/            非公開エンドポイント（隔離）
   lib/auth.ts                chrome.identity
-  poc/                       Phase 0 verification page
-tests/                       Vitest unit tests
-docs/                        Verification report, OAuth setup
+  poc/                       Phase 0 の検証ページ
+tests/                       Vitest のユニットテスト
+docs/                        技術検証結果、OAuth 設定手順
 ```
 
-## Privacy
+## プライバシー
 
-- No backend. Requests go only to Google (`sheets.googleapis.com`, `docs.google.com`).
-- Tokens stay in Chrome's identity cache and are never written to extension storage.
-- Granting runs only when you click a button and confirm.
+- 外部サーバーは使いません。通信先は Google（`sheets.googleapis.com`、`docs.google.com`）だけです。
+- トークンは Chrome の identity キャッシュにだけ置かれ、拡張機能のストレージには保存しません。
+- アクセス許可は、ボタン操作と確認の後にだけ実行します。
