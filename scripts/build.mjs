@@ -18,7 +18,7 @@ if (!clientId) console.warn('WARNING: OAUTH_CLIENT_ID is not set. Sign-in will n
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
-const entryPoints = ['src/background.ts', 'src/poc/poc.ts'].filter(existsSync);
+const entryPoints = ['src/background.ts', 'src/popup/popup.ts', 'src/poc/poc.ts'].filter(existsSync);
 const ctx = await esbuild.context({
   entryPoints,
   outbase: 'src',
@@ -40,7 +40,7 @@ cpSync('src/_locales', 'dist/_locales', { recursive: true });
 for (const f of ['poc/poc.html', 'popup/popup.html', 'popup/popup.css']) {
   if (existsSync(`src/${f}`)) cpSync(`src/${f}`, `dist/${f}`);
 }
-if (existsSync('src/icons')) cpSync('src/icons', 'dist/icons', { recursive: true });
+if (existsSync('src/icons')) cpSync('src/icons', 'dist/icons', { recursive: true, filter: (f) => !f.endsWith('.svg') });
 
 if (watch) await ctx.watch();
 else {

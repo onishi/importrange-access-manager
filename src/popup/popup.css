@@ -1,0 +1,89 @@
+:root {
+  --bg: #ffffff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --border: #dadce0;
+  --surface: #f8f9fa;
+  --accent: #188038;
+  --accent-hover: #137333;
+  --accent-fg: #ffffff;
+  --accent-soft: #e6f4ea;
+  --warn: #b06000;
+  --warn-soft: #fef7e0;
+  --error: #d93025;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --surface: #292a2d;
+    --accent: #81c995;
+    --accent-hover: #a8dab5;
+    --accent-fg: #202124;
+    --accent-soft: #1e3a2a;
+    --warn: #fdd663;
+    --warn-soft: #3c3520;
+    --error: #f28b82;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 380px;
+  margin: 0;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+header { padding: 12px 14px 8px; border-bottom: 1px solid var(--border); }
+h1 { margin: 0; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.doc-title { font-size: 15px; font-weight: 600; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-title:empty { display: none; }
+main { padding: 10px 14px 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 11.5px; }
+.note { padding: 8px 10px; border-radius: 6px; background: var(--warn-soft); color: var(--fg); font-size: 12px; margin: 8px 0; }
+.note.info { background: var(--accent-soft); }
+.summary { font-weight: 600; margin: 2px 0 8px; }
+.list { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+.row { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; padding: 7px 10px; border-top: 1px solid var(--border); }
+.row:first-child { border-top: 0; }
+.icon { font-weight: 700; text-align: center; }
+.icon.granted { color: var(--accent); }
+.icon.needsAccess { color: var(--warn); }
+.icon.error { color: var(--error); }
+.icon.unknown { color: var(--muted); }
+.name { min-width: 0; }
+.name a { color: var(--fg); text-decoration: none; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.name a:hover { text-decoration: underline; }
+.meta { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta .ok { color: var(--accent); }
+.meta .ng { color: var(--error); }
+.side { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 5px 12px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+}
+button:hover:not(:disabled) { background: var(--surface); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.small { padding: 2px 10px; font-size: 12px; }
+.actions { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.actions button { width: 100%; padding: 7px 12px; }
+.progress { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; margin: 6px 0; }
+.progress > div { height: 100%; background: var(--accent); transition: width .2s; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); }
+details ul { margin: 6px 0 0; padding-left: 18px; }
+details li { margin: 2px 0; word-break: break-all; }
+a { color: var(--accent); }
+.confirm-list { list-style: none; margin: 8px 0; padding: 0; max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+.confirm-list label { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-top: 1px solid var(--border); cursor: pointer; }
+.confirm-list li:first-child label { border-top: 0; }
+.confirm-list .meta { margin-left: auto; }
+.footer { margin-top: 12px; display: flex; justify-content: space-between; gap: 8px; }
+.footer a { color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }

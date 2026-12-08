@@ -1,4 +1,158 @@
 {
-  "extName": { "message": "IMPORTRANGE Access Manager" },
-  "extDescription": { "message": "Manage and grant IMPORTRANGE access permissions in Google Sheets with a single click." }
+  "extName": {
+    "message": "IMPORTRANGE Access Manager"
+  },
+  "extDescription": {
+    "message": "Manage and grant IMPORTRANGE access permissions in Google Sheets with a single click."
+  },
+  "notSheet": {
+    "message": "Open a Google Sheets spreadsheet, then click this button again."
+  },
+  "signInPrompt": {
+    "message": "Sign in with Google so the extension can read this spreadsheet's formulas (read-only)."
+  },
+  "signIn": {
+    "message": "Sign in with Google"
+  },
+  "signInReopen": {
+    "message": "If this popup closes during sign-in, open it again afterwards."
+  },
+  "account": {
+    "message": "Account: {1}"
+  },
+  "accountUnknown": {
+    "message": "Chrome profile account"
+  },
+  "accountWarning": {
+    "message": "This tab is opened with another Google account (/u/{1}/). The extension always acts as the Chrome profile account above."
+  },
+  "scanning": {
+    "message": "Reading formulas…"
+  },
+  "summary": {
+    "message": "{1} sources / {2} need access"
+  },
+  "noImportRange": {
+    "message": "No IMPORTRANGE formulas found in this spreadsheet."
+  },
+  "statusGranted": {
+    "message": "Granted"
+  },
+  "statusNeedsAccess": {
+    "message": "Needs access"
+  },
+  "statusError": {
+    "message": "Error"
+  },
+  "statusUnknown": {
+    "message": "Unknown"
+  },
+  "cells": {
+    "message": "{1} cells"
+  },
+  "noSourceAccess": {
+    "message": "You can't open this spreadsheet"
+  },
+  "untitled": {
+    "message": "(name unavailable)"
+  },
+  "allow": {
+    "message": "Allow"
+  },
+  "allowAll": {
+    "message": "Allow All ({1})"
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "open": {
+    "message": "Open"
+  },
+  "openTitle": {
+    "message": "Open the source spreadsheet"
+  },
+  "unresolvedTitle": {
+    "message": "{1} references could not be resolved"
+  },
+  "unresolvedHelp": {
+    "message": "Open the cell and click “Allow access” in Sheets."
+  },
+  "reason_dynamic": {
+    "message": "set by a formula"
+  },
+  "reason_invalid": {
+    "message": "not a spreadsheet URL or ID"
+  },
+  "reason_emptyOrNotId": {
+    "message": "the referenced cell has no URL or ID"
+  },
+  "reason_readFailed": {
+    "message": "the reference could not be read"
+  },
+  "confirmTitle": {
+    "message": "Allow access to these spreadsheets?"
+  },
+  "confirmWarning": {
+    "message": "Access is not limited to the referenced ranges. Editors of “{1}” will be able to import any range of the allowed spreadsheets."
+  },
+  "confirmUnknownNote": {
+    "message": "status unknown"
+  },
+  "confirmOk": {
+    "message": "Allow ({1})"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "granting": {
+    "message": "Allowing… {1} / {2}"
+  },
+  "resultPending": {
+    "message": "Waiting…"
+  },
+  "resultSuccess": {
+    "message": "Allowed"
+  },
+  "resultFailed": {
+    "message": "Failed: {1}"
+  },
+  "resultSkipped_noSourceAccess": {
+    "message": "Skipped: no access to the source"
+  },
+  "resultSkipped_self": {
+    "message": "Skipped: same spreadsheet"
+  },
+  "doneSummary": {
+    "message": "{1} allowed, {2} failed. Reload the spreadsheet to load the data."
+  },
+  "reloadSheet": {
+    "message": "Reload spreadsheet"
+  },
+  "reloadedHint": {
+    "message": "After the spreadsheet has loaded, click Refresh to check the status."
+  },
+  "retryFailed": {
+    "message": "Retry failed ({1})"
+  },
+  "errorGeneric": {
+    "message": "Error: {1}"
+  },
+  "errorNoDestAccess": {
+    "message": "{1} cannot read this spreadsheet. If you opened it with another Google account, use a Chrome profile signed in with that account."
+  },
+  "unofficialNote": {
+    "message": "Allowing access uses an undocumented Google mechanism and may stop working without notice."
+  },
+  "diagnostics": {
+    "message": "Diagnostics"
+  },
+  "cells_one": {
+    "message": "1 cell"
+  },
+  "unresolvedTitle_one": {
+    "message": "1 reference could not be resolved"
+  },
+  "summary_one": {
+    "message": "1 source / {2} need access"
+  }
 }

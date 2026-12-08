@@ -1,4 +1,158 @@
 {
-  "extName": { "message": "IMPORTRANGE Access Manager" },
-  "extDescription": { "message": "Google スプレッドシートのIMPORTRANGEのアクセス許可を一括管理。" }
+  "extName": {
+    "message": "IMPORTRANGE Access Manager"
+  },
+  "extDescription": {
+    "message": "Google スプレッドシートのIMPORTRANGEのアクセス許可を一括管理。"
+  },
+  "notSheet": {
+    "message": "Google スプレッドシートを開いてから、もう一度このボタンを押してください。"
+  },
+  "signInPrompt": {
+    "message": "数式を読み取るため、Google でログインしてください（読み取り専用）。"
+  },
+  "signIn": {
+    "message": "Google でログイン"
+  },
+  "signInReopen": {
+    "message": "ログイン中にこの画面が閉じた場合は、ログイン後にもう一度開いてください。"
+  },
+  "account": {
+    "message": "アカウント: {1}"
+  },
+  "accountUnknown": {
+    "message": "Chrome プロファイルのアカウント"
+  },
+  "accountWarning": {
+    "message": "このタブは別の Google アカウント（/u/{1}/）で開かれています。拡張機能は常に上記の Chrome プロファイルのアカウントで操作します。"
+  },
+  "scanning": {
+    "message": "数式を読み取っています…"
+  },
+  "summary": {
+    "message": "参照元 {1} 件 / 未許可 {2} 件"
+  },
+  "noImportRange": {
+    "message": "このスプレッドシートに IMPORTRANGE は見つかりませんでした。"
+  },
+  "statusGranted": {
+    "message": "許可済み"
+  },
+  "statusNeedsAccess": {
+    "message": "未許可"
+  },
+  "statusError": {
+    "message": "エラー"
+  },
+  "statusUnknown": {
+    "message": "不明"
+  },
+  "cells": {
+    "message": "{1} セル"
+  },
+  "noSourceAccess": {
+    "message": "この参照元を開く権限がありません"
+  },
+  "untitled": {
+    "message": "（名前を取得できません）"
+  },
+  "allow": {
+    "message": "許可"
+  },
+  "allowAll": {
+    "message": "未許可をすべて許可（{1}）"
+  },
+  "refresh": {
+    "message": "更新"
+  },
+  "open": {
+    "message": "開く"
+  },
+  "openTitle": {
+    "message": "参照元を開く"
+  },
+  "unresolvedTitle": {
+    "message": "参照元を特定できない参照: {1} 件"
+  },
+  "unresolvedHelp": {
+    "message": "セルを開いて、シート上の「アクセスを許可」を押してください。"
+  },
+  "reason_dynamic": {
+    "message": "式で指定"
+  },
+  "reason_invalid": {
+    "message": "URL・ID として不正"
+  },
+  "reason_emptyOrNotId": {
+    "message": "参照先のセルに URL・ID がない"
+  },
+  "reason_readFailed": {
+    "message": "参照を読み取れない"
+  },
+  "confirmTitle": {
+    "message": "次の参照元へのアクセスを許可しますか？"
+  },
+  "confirmWarning": {
+    "message": "許可は参照している範囲に限られません。「{1}」の編集者は、許可した参照元の任意の範囲を読み込めるようになります。"
+  },
+  "confirmUnknownNote": {
+    "message": "状況不明"
+  },
+  "confirmOk": {
+    "message": "許可する（{1}）"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "granting": {
+    "message": "許可しています… {1} / {2}"
+  },
+  "resultPending": {
+    "message": "待機中…"
+  },
+  "resultSuccess": {
+    "message": "許可しました"
+  },
+  "resultFailed": {
+    "message": "失敗: {1}"
+  },
+  "resultSkipped_noSourceAccess": {
+    "message": "スキップ: 参照元の権限なし"
+  },
+  "resultSkipped_self": {
+    "message": "スキップ: 同じスプレッドシート"
+  },
+  "doneSummary": {
+    "message": "成功 {1} 件、失敗 {2} 件。データを表示するにはスプレッドシートを再読み込みしてください。"
+  },
+  "reloadSheet": {
+    "message": "スプレッドシートを再読み込み"
+  },
+  "reloadedHint": {
+    "message": "読み込みが終わったら「更新」で状況を確認してください。"
+  },
+  "retryFailed": {
+    "message": "失敗分を再実行（{1}）"
+  },
+  "errorGeneric": {
+    "message": "エラー: {1}"
+  },
+  "errorNoDestAccess": {
+    "message": "{1} ではこのスプレッドシートを読み取れません。別の Google アカウントで開いている場合は、そのアカウントでログインした Chrome プロファイルで使ってください。"
+  },
+  "unofficialNote": {
+    "message": "許可処理は Google の非公開の仕組みを使っており、予告なく使えなくなる可能性があります。"
+  },
+  "diagnostics": {
+    "message": "診断"
+  },
+  "cells_one": {
+    "message": "1 セル"
+  },
+  "unresolvedTitle_one": {
+    "message": "参照元を特定できない参照: 1 件"
+  },
+  "summary_one": {
+    "message": "参照元 1 件 / 未許可 {2} 件"
+  }
 }
